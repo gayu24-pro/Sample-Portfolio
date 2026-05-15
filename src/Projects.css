@@ -1,0 +1,310 @@
+.projects {
+  width: 100%;
+  padding: 8px 80px 100px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .projects {
+    padding: 8px 24px 80px;
+  }
+}
+
+.projects-header {
+  margin-bottom: 2rem;
+  max-width: 640px;
+}
+
+.projects-title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--about-heading);
+  transition: color 0.25s ease;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 1100px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.project-card {
+  --card-glow: var(--about-accent);
+  position: relative;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--card-glow) 55%, transparent),
+    color-mix(in srgb, var(--about-navbar-border) 80%, transparent)
+  );
+  box-shadow: var(--shadow);
+  animation: project-card-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    transparent 40%,
+    color-mix(in srgb, var(--card-glow) 25%, transparent) 50%,
+    transparent 60%
+  );
+  background-size: 220% 100%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+  animation: project-shine 1.2s ease forwards;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow:
+    0 20px 40px -12px color-mix(in srgb, var(--card-glow) 35%, transparent),
+    var(--shadow);
+}
+
+.project-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 19px;
+  overflow: hidden;
+  background: var(--about-navbar-bg);
+  border: 1px solid var(--about-navbar-border);
+  backdrop-filter: blur(10px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.project-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--card-glow) 35%, var(--about-bg)) 0%,
+    var(--about-bg) 55%,
+    color-mix(in srgb, var(--card-glow) 15%, var(--about-bg)) 100%
+  );
+}
+
+.project-preview-chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--about-logo) 6%, transparent);
+  border-bottom: 1px solid var(--about-navbar-border);
+}
+
+.project-preview-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--about-navbar-border);
+}
+
+.project-preview-dot:nth-child(1) {
+  background: #f87171;
+}
+.project-preview-dot:nth-child(2) {
+  background: #fbbf24;
+}
+.project-preview-dot:nth-child(3) {
+  background: #34d399;
+}
+
+.project-preview-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.project-preview-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--about-bg) 0%, transparent) 52%,
+    color-mix(in srgb, var(--about-bg) 55%, transparent) 100%
+  );
+}
+
+.project-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-thumb {
+  transform: scale(1.05);
+}
+
+.project-body {
+  padding: 1.25rem 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.65rem;
+}
+
+.project-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--about-logo);
+  transition: color 0.25s ease;
+}
+
+.project-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--about-body);
+  flex: 1;
+  transition: color 0.25s ease;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.project-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card-glow) 18%, transparent);
+  color: var(--about-nav-link);
+  border: 1px solid color-mix(in srgb, var(--card-glow) 28%, transparent);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.project-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+
+.project-btn {
+  flex: 1;
+  appearance: none;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid var(--about-navbar-border);
+  background: color-mix(in srgb, var(--about-logo) 5%, transparent);
+  color: var(--about-nav-link);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.project-card:hover .project-btn--primary {
+  border-color: color-mix(in srgb, var(--card-glow) 55%, transparent);
+  color: var(--about-accent);
+}
+
+.project-btn--primary:focus-visible,
+.project-btn--ghost:focus-visible {
+  outline: 2px solid var(--about-accent);
+  outline-offset: 2px;
+}
+
+.project-btn--ghost:hover {
+  border-color: var(--about-accent);
+  color: var(--about-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    animation: none !important;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+
+  .project-card:hover::before {
+    animation: none;
+  }
+
+  .project-thumb,
+  .project-card:hover .project-thumb {
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes project-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes project-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
